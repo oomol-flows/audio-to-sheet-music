@@ -1,0 +1,130 @@
+nodes:
+  - node_id: audio_to_midi#1
+    title: "%midi-1%"
+    inputs_from:
+      - handle: audio_file
+        value: /oomol-driver/oomol-storage/Area22211_audio_trimmed.mp3
+        from_flow:
+          - input_handle: audio_file
+      - handle: onset_threshold
+        value: 0.5
+        from_flow:
+          - input_handle: onset_threshold
+      - handle: frame_threshold
+        value: 0.3
+        from_flow:
+          - input_handle: frame_threshold
+      - handle: minimum_note_length
+        value: 0.127
+        from_flow:
+          - input_handle: minimum_note_length
+      - handle: minimum_frequency
+        value: null
+        from_flow:
+          - input_handle: minimum_frequency
+      - handle: maximum_frequency
+        value: null
+        from_flow:
+          - input_handle: maximum_frequency
+    task: audio-to-midi::audio_to_midi
+  - node_id: midi_to_sheet#1
+    title: "%midi-12%"
+    inputs_from:
+      - handle: midi_file
+        from_node:
+          - node_id: audio_to_midi#1
+            output_handle: midi_file
+      - handle: output_format
+        value: pdf
+        from_flow:
+          - input_handle: output_format
+      - handle: output_path
+        from_flow:
+          - input_handle: output_path
+    task: midi-to-sheet-music::midi_to_sheet
+inputs_def:
+  - handle: audio_file
+    description: "%audio-file-to-be-converted-into-sheet-music-supports-mp3-wav-fla%"
+    json_schema:
+      type: string
+      ui:widget: file
+    nullable: false
+    executor_name: python
+  - handle: onset_threshold
+    description: "%sensitivity-threshold-for-detecting-note-onsets-0-1-lower-values%"
+    json_schema:
+      type: number
+      minimum: 0
+      maximum: 1
+    value: 0.5
+    nullable: true
+    executor_name: python
+  - handle: frame_threshold
+    description: "%frame-level-threshold-for-note-detection-accuracy-0-1-fine-tunes%"
+    json_schema:
+      type: number
+      minimum: 0
+      maximum: 1
+    value: 0.3
+    nullable: true
+    executor_name: python
+  - handle: minimum_note_length
+    description: "%minimum-duration-in-seconds-for-a-note-to-be-detected-shorter-no%"
+    json_schema:
+      type: number
+      minimum: 0
+    value: 0.127
+    nullable: true
+    executor_name: python
+  - handle: minimum_frequency
+    description: "%minimum-frequency-in-hz-to-detect-notes-below-this-frequency-are%"
+    json_schema:
+      type: number
+      minimum: 0
+    value: null
+    nullable: true
+    executor_name: python
+  - handle: maximum_frequency
+    description: "%maximum-frequency-in-hz-to-detect-notes-above-this-frequency-are%"
+    json_schema:
+      type: number
+      minimum: 0
+    value: null
+    nullable: true
+    executor_name: python
+  - handle: output_format
+    description: "%format-for-the-generated-sheet-music-file-options-png-image-pdf%"
+    json_schema:
+      type: string
+      enum:
+        - png
+        - pdf
+        - musicxml
+        - lilypond
+      default: png
+    value: pdf
+    nullable: false
+    executor_name: python
+  - handle: output_path
+    description: "%directory-path-where-the-generated-sheet-music-file-will-be-save%"
+    json_schema:
+      type: string
+      ui:widget: file
+    value: /oomol-driver/oomol-storage
+    nullable: false
+    executor_name: python
+outputs_def:
+  - handle: sheet_music_path
+    json_schema:
+      type: string
+    nullable: false
+    description: Path to the generated sheet music file
+    executor_name: python
+outputs_from:
+  - handle: sheet_music_path
+    from_node:
+      - node_id: midi_to_sheet#1
+        output_handle: sheet_music_path
+title: "%audio-to-sheet-music%"
+description: "%this-block-converts-audio-recordings-into-readable-sheet-music-n%"
+icon: ":carbon:music:"

@@ -1,0 +1,16 @@
+{
+  "audio-to-sheet-music": "Audio to Sheet Music",
+  "this-block-converts-audio-recordings-into-readable-sheet-music-n": "This block converts audio recordings into readable sheet music notation. It analyzes audio files to detect musical notes, converts them to MIDI format, and then generates professional sheet music in various formats (PNG, PDF, MusicXML, or LilyPond). Perfect for transcribing performances, documenting musical ideas, or creating educational materials.",
+  "audio-file-to-be-converted-into-sheet-music-supports-mp3-wav-fla": "Audio file to be converted into sheet music (supports MP3, WAV, FLAC, etc.)",
+  "sensitivity-threshold-for-detecting-note-onsets-0-1-lower-values": "Sensitivity threshold for detecting note onsets (0-1). Lower values detect more notes, higher values are more selective. Default: 0.5",
+  "frame-level-threshold-for-note-detection-accuracy-0-1-fine-tunes": "Frame-level threshold for note detection accuracy (0-1). Fine-tunes the precision of note recognition. Default: 0.3",
+  "minimum-duration-in-seconds-for-a-note-to-be-detected-shorter-no": "Minimum duration (in seconds) for a note to be detected. Shorter notes are ignored. Default: 0.127 seconds",
+  "minimum-frequency-in-hz-to-detect-notes-below-this-frequency-are": "Minimum frequency (in Hz) to detect. Notes below this frequency are filtered out. Optional",
+  "maximum-frequency-in-hz-to-detect-notes-above-this-frequency-are": "Maximum frequency (in Hz) to detect. Notes above this frequency are filtered out. Optional",
+  "format-for-the-generated-sheet-music-file-options-png-image-pdf": "Format for the generated sheet music file. Options: PNG (image), PDF (printable), MusicXML (editable), LilyPond (professional engraving)",
+  "directory-path-where-the-generated-sheet-music-file-will-be-save": "Directory path where the generated sheet music file will be saved",
+  "midi-1": "Audio to MIDI #1",
+  "midi-12": "MIDI to Sheet Music #1",
+  "audio-to-sheet-music1": "Audio to Sheet Music",
+  "key1": "Audio Score Converter is a visual workflow tool that can transform your audio recordings into readable sheet music. Whether you are a musician looking to transcribe melodies, a music teacher creating instructional materials, or a composer capturing creative ideas, this tool allows you to easily convert audio files into professional music notation."
+}

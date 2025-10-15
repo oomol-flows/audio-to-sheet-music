@@ -1,0 +1,19 @@
+nodes:
+  - node_id: flow-1#1
+    inputs_from:
+      - handle: audio_file
+      - handle: onset_threshold
+        value: 0.5
+      - handle: frame_threshold
+        value: 0.3
+      - handle: minimum_note_length
+        value: 0.127
+      - handle: minimum_frequency
+        value: null
+      - handle: maximum_frequency
+        value: null
+      - handle: output_format
+        value: pdf
+      - handle: output_path
+        value: /oomol-driver/oomol-storage
+    subflow: self::audio-to-sheet-music

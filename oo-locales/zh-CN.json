@@ -1,0 +1,16 @@
+{
+  "audio-to-sheet-music": "音频转乐谱",
+  "this-block-converts-audio-recordings-into-readable-sheet-music-n": "该模块将音频录音转换为可读的乐谱记谱。它分析音频文件以检测音符，将其转换为MIDI格式，然后生成多种格式（PNG、PDF、MusicXML或LilyPond）的专业乐谱。非常适合转录演奏、记录音乐创意或制作教学材料。",
+  "audio-file-to-be-converted-into-sheet-music-supports-mp3-wav-fla": "音频文件将被转换为乐谱（支持MP3、WAV、FLAC等格式）。",
+  "sensitivity-threshold-for-detecting-note-onsets-0-1-lower-values": "检测音符起始的灵敏度阈值（0-1）。数值越低检测到的音符越多，数值越高则更具选择性。默认值：0.5",
+  "frame-level-threshold-for-note-detection-accuracy-0-1-fine-tunes": "音符检测准确性的帧级阈值（0-1）。可微调音符识别的精确度。默认值：0.3",
+  "minimum-duration-in-seconds-for-a-note-to-be-detected-shorter-no": "检测音符的最短持续时间（以秒为单位）。较短的音符将被忽略。默认值：0.127秒",
+  "minimum-frequency-in-hz-to-detect-notes-below-this-frequency-are": "要检测的最低频率（单位：赫兹）。低于此频率的音符将被过滤掉。可选",
+  "maximum-frequency-in-hz-to-detect-notes-above-this-frequency-are": "要检测的最大频率（以赫兹为单位）。高于此频率的音符将被过滤。可选",
+  "format-for-the-generated-sheet-music-file-options-png-image-pdf": "生成的乐谱文件格式。选项：PNG（图片）、PDF（可打印）、MusicXML（可编辑）、LilyPond（专业雕刻）",
+  "directory-path-where-the-generated-sheet-music-file-will-be-save": "生成的乐谱文件将要保存的目录路径",
+  "midi-1": "音频转 MIDI #1",
+  "midi-12": "MIDI 转乐谱 #1",
+  "audio-to-sheet-music1": "音频转乐谱",
+  "key1": "音频乐谱转换器 是一个可视化工作流工具，可以将您的音频录音转换为可读的乐谱。无论您是想要转录旋律的音乐家、创建教学材料的音乐教师，还是记录创作灵感的作曲家，这个工具都能让您轻松地将音频文件转换为专业的音乐记谱。"
+}
